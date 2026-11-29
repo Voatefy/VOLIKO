@@ -498,11 +498,15 @@ function ParcellesPage() {
 
                 <button
                   type="button"
-                  className="btn-nouvelle-parcelle"
+                  className="btn-parcelle-pill"
                   onClick={ouvrirNouvelleParcelle}
-                  disabled={modeDessin || enregistrement || suppression}
+                  disabled={enregistrement || suppression}
                 >
-                  <span aria-hidden="true">+</span>
+                  <span className="btn-parcelle-pill-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24">
+                      <path d="M12 5v14M5 12h14" />
+                    </svg>
+                  </span>
                   Nouvelle parcelle
                 </button>
               </div>
