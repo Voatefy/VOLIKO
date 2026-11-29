@@ -918,3 +918,120 @@
     flex-direction: column;
   }
 }
+
+
+
+/* Bouton Nouvelle parcelle */
+.btn-nouvelle-parcelle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px 20px;
+  border: 1px solid #287a45;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #318b50, #246c3e);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.1px;
+  box-shadow: 0 4px 12px rgb(40 122 69 / 16%);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-nouvelle-parcelle span {
+  display: flex;
+  width: 22px;
+  height: 22px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgb(255 255 255 / 35%);
+  border-radius: 6px;
+  font-size: 17px;
+}
+
+.btn-nouvelle-parcelle:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 7px 17px rgb(40 122 69 / 24%);
+  background: linear-gradient(135deg, #287a45, #1e6137);
+}
+
+.btn-nouvelle-parcelle:active {
+  transform: translateY(0);
+}
+
+/* Label de la parcelle sur la carte */
+.parcelle-label-anchor {
+  background: transparent;
+  border: none;
+}
+
+.parcelle-map-label {
+  padding: 0 !important;
+  border: 1px solid rgb(255 255 255 / 75%) !important;
+  border-radius: 10px !important;
+  background: rgb(255 255 255 / 96%) !important;
+  box-shadow: 0 5px 20px rgb(20 45 27 / 20%) !important;
+  color: #304536 !important;
+}
+
+.parcelle-map-label::before {
+  border-top-color: #fff !important;
+}
+
+.parcelle-map-label .leaflet-tooltip-content {
+  margin: 0 !important;
+}
+
+.parcelle-label-content {
+  display: flex;
+  min-width: 160px;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 13px;
+}
+
+.parcelle-label-caption {
+  color: #829184;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+}
+
+.parcelle-label-content strong {
+  max-width: 220px;
+  overflow-wrap: anywhere;
+  color: #285d39;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.parcelle-label-area {
+  color: #718073;
+  font-size: 11px;
+}
+
+/* Centrage et lisibilité de la carte */
+.parcelles-map-container {
+  scroll-margin-top: 20px;
+}
+
+.parcelle-map {
+  overflow: hidden;
+  border-radius: 0 0 12px 12px;
+}
+
+@media (max-width: 600px) {
+  .parcelles-map-toolbar {
+    gap: 12px;
+  }
+
+  .btn-nouvelle-parcelle {
+    width: 100%;
+  }
+
+  .parcelle-label-content {
+    min-width: 130px;
+    padding: 8px 10px;
+  }
+}
