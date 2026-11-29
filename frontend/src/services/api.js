@@ -1,37 +1,3 @@
-// const API_URL = import.meta.env.VITE_API_URL;
-
-// export async function apiRequest(endpoint, options = {}) {
-//   const accessToken = localStorage.getItem("voliko_access");
-
-//   const headers = {
-//     "Content-Type": "application/json",
-//     ...options.headers,
-//   };
-
-//   if (accessToken) {
-//     headers.Authorization = `Bearer ${accessToken}`;
-//   }
-
-//   const response = await fetch(`${API_URL}${endpoint}`, {
-//     ...options,
-//     headers,
-//   });
-
-//   const data = await response.json().catch(() => null);
-
-//   if (!response.ok) {
-//     throw new Error(
-//       data?.detail ||
-//       data?.message ||
-//       "Une erreur est survenue lors de la requête."
-//     );
-//   }
-
-//   return data;
-// }
-
-
-
 
 const API_URL = import.meta.env.VITE_API_URL;
 
@@ -40,13 +6,11 @@ let refreshPromise = null;
 function supprimerSession() {
   localStorage.removeItem("voliko_access");
   localStorage.removeItem("voliko_refresh");
-
   window.dispatchEvent(new Event("voliko:session-expired"));
 }
 
 async function lireReponse(response) {
   if (response.status === 204) return null;
-
   return response.json().catch(() => null);
 }
 
@@ -63,22 +27,39 @@ async function renouvelerAccessToken() {
   const refreshToken = localStorage.getItem("voliko_refresh");
 
   if (!refreshToken) {
-    throw new Error("Session expirée.");
+    const erreur = new Error("Session expirée.");
+    erreur.code = "SESSION_EXPIREE";
+    throw erreur;
   }
 
-  const response = await fetch(`${API_URL}/token/refresh/`, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      Accept: "application/json",
-    },
-    body: JSON.stringify({ refresh: refreshToken }),
-  });
+  let response;
+
+  try {
+    response = await fetch(`${API_URL}/token/refresh/`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "application/json",
+      },
+      body: JSON.stringify({ refresh: refreshToken }),
+    });
+  } catch {
+    const erreur = new Error(
+      "Impossible de contacter le serveur. Vérifie ta connexion."
+    );
+    erreur.code = "ERREUR_RESEAU";
+    throw erreur;
+  }
 
   const data = await lireReponse(response);
 
   if (!response.ok || !data?.access) {
-    throw creerErreur(data, "Impossible de renouveler la session.");
+    const erreur = creerErreur(
+      data,
+      "Session expirée. Veuillez vous reconnecter."
+    );
+    erreur.code = "SESSION_EXPIREE";
+    throw erreur;
   }
 
   localStorage.setItem("voliko_access", data.access);
@@ -105,8 +86,10 @@ async function executerRequete(endpoint, options, accessToken) {
 
   headers.set("Accept", "application/json");
 
-  // Ne pas imposer Content-Type pour FormData.
-  if (!(options.body instanceof FormData) && options.body !== undefined) {
+  if (
+    !(options.body instanceof FormData) &&
+    options.body !== undefined
+  ) {
     headers.set("Content-Type", "application/json");
   }
 
@@ -128,33 +111,45 @@ export async function apiRequest(endpoint, options = {}) {
   try {
     response = await executerRequete(endpoint, options, accessToken);
   } catch {
-    throw new Error("Impossible de contacter le serveur. Vérifie ta connexion.");
+    throw new Error(
+      "Impossible de contacter le serveur. Vérifie ta connexion."
+    );
   }
 
-  // Une seule tentative de renouvellement en cas de 401.
   if (response.status === 401 && !endpoint.includes("/token/")) {
-    try {
-      const nouveauToken = await obtenirAccessToken();
+    let nouveauToken;
 
-      try {
-        response = await executerRequete(
-          endpoint,
-          options,
-          nouveauToken
-        );
-      } catch {
-        throw new Error("Impossible de contacter le serveur.");
+    try {
+      nouveauToken = await obtenirAccessToken();
+    } catch (erreur) {
+      if (erreur.code === "ERREUR_RESEAU") {
+        throw erreur;
       }
-    } catch {
+
       supprimerSession();
       throw new Error("Session expirée. Veuillez vous reconnecter.");
+    }
+
+    try {
+      response = await executerRequete(
+        endpoint,
+        options,
+        nouveauToken
+      );
+    } catch {
+      throw new Error(
+        "Impossible de contacter le serveur. Vérifie ta connexion."
+      );
     }
   }
 
   const data = await lireReponse(response);
 
   if (!response.ok) {
-    throw creerErreur(data, "Une erreur est survenue lors de la requête.");
+    throw creerErreur(
+      data,
+      "Une erreur est survenue lors de la requête."
+    );
   }
 
   return data;
