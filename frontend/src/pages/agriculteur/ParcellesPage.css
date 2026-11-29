@@ -525,3 +525,396 @@
     justify-content: flex-end;
   }
 }
+
+
+
+/* Barre d'outils de la carte */
+.parcelles-map-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 20px;
+}
+
+.parcelles-map-toolbar h3 {
+  margin: 0 0 5px;
+  color: #344638;
+  font-size: 17px;
+}
+
+.parcelles-map-toolbar p {
+  margin: 0;
+  color: #788579;
+  font-size: 13px;
+}
+
+.btn-nouvelle-parcelle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 12px 18px;
+  border: none;
+  border-radius: 9px;
+  background: #287a45;
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.btn-nouvelle-parcelle span {
+  font-size: 21px;
+  line-height: 1;
+}
+
+.btn-nouvelle-parcelle:hover {
+  background: #20643a;
+  transform: translateY(-1px);
+}
+
+.btn-nouvelle-parcelle:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Instruction de dessin */
+.instruction-dessin {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 0 20px 14px;
+  padding: 15px 17px;
+  border: 1px solid #c9dfce;
+  border-radius: 10px;
+  background: #f1f8f2;
+}
+
+.instruction-dessin strong {
+  display: block;
+  margin-bottom: 5px;
+  color: #28613a;
+  font-size: 14px;
+}
+
+.instruction-dessin p {
+  margin: 0;
+  color: #587260;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.instruction-dessin button {
+  flex-shrink: 0;
+  padding: 8px 13px;
+  border: 1px solid #cbd8cc;
+  border-radius: 7px;
+  background: white;
+  color: #526653;
+  cursor: pointer;
+}
+
+/* Fenêtres personnalisées VOLIKO */
+.voliko-modal-overlay {
+  position: fixed;
+  z-index: 2000;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgb(20 32 23 / 55%);
+  backdrop-filter: blur(3px);
+}
+
+.voliko-modal {
+  width: 100%;
+  max-width: 510px;
+  max-height: min(90vh, 750px);
+  overflow-y: auto;
+  border: 1px solid #e7ece6;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 20px 70px rgb(0 0 0 / 22%);
+  animation: voliko-modal-entry 0.2s ease-out;
+}
+
+@keyframes voliko-modal-entry {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.voliko-modal-header {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 22px 24px;
+  border-bottom: 1px solid #edf0eb;
+}
+
+.modal-icon {
+  display: flex;
+  width: 43px;
+  height: 43px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  background: #eaf4ec;
+  color: #287a45;
+  font-size: 25px;
+}
+
+.voliko-modal-header span {
+  color: #849184;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.voliko-modal-header h3 {
+  margin: 4px 0 0;
+  color: #293d2e;
+  font-size: 19px;
+}
+
+.modal-close {
+  width: 34px;
+  height: 34px;
+  margin-left: auto;
+  border: none;
+  border-radius: 8px;
+  background: #f3f5f2;
+  color: #69756a;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+.voliko-modal-body {
+  padding: 23px 24px;
+}
+
+.modal-description {
+  margin: 0 0 22px;
+  color: #69776b;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.voliko-modal-body label {
+  display: block;
+  margin-bottom: 8px;
+  color: #344638;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.voliko-modal-body input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 13px 14px;
+  border: 1px solid #d9e1d8;
+  border-radius: 9px;
+  outline: none;
+  background: #fff;
+  color: #293d2e;
+  font: inherit;
+  font-size: 14px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.voliko-modal-body input:focus {
+  border-color: #398653;
+  box-shadow: 0 0 0 3px rgb(57 134 83 / 12%);
+}
+
+.modal-hint {
+  margin: 9px 0 0;
+  color: #8a958b;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.voliko-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 17px 24px 22px;
+  border-top: 1px solid #edf0eb;
+}
+
+.voliko-modal-actions button {
+  min-height: 42px;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-modal-secondary {
+  border: 1px solid #dce4da;
+  background: #fff;
+  color: #566557;
+}
+
+.btn-modal-primary {
+  border: 1px solid #287a45;
+  background: #287a45;
+  color: white;
+}
+
+.btn-modal-primary:hover {
+  background: #20643a;
+}
+
+.voliko-modal-actions button:disabled,
+.modal-close:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* Remplacement de la géométrie en mode modification */
+.remplacement-geometrie {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 22px;
+  padding: 13px;
+  border: 1px solid #e5ebe3;
+  border-radius: 9px;
+  background: #f8faf7;
+}
+
+.remplacement-geometrie strong {
+  color: #405642;
+  font-size: 13px;
+}
+
+.remplacement-geometrie p {
+  margin: 5px 0 0;
+  color: #788579;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.remplacement-geometrie button {
+  flex-shrink: 0;
+  padding: 9px 12px;
+  border: 1px solid #cbdcca;
+  border-radius: 7px;
+  background: white;
+  color: #287a45;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Confirmation de suppression */
+.voliko-delete-modal {
+  max-width: 440px;
+  padding-top: 27px;
+  text-align: center;
+}
+
+.delete-modal-icon {
+  display: flex;
+  width: 48px;
+  height: 48px;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 15px;
+  border-radius: 50%;
+  background: #fff0ed;
+  color: #c44936;
+  font-size: 25px;
+  font-weight: 700;
+}
+
+.voliko-delete-modal h3 {
+  margin: 0 20px 12px;
+  color: #293d2e;
+  font-size: 19px;
+}
+
+.voliko-delete-modal > p {
+  margin: 0 24px 10px;
+  color: #657166;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.voliko-delete-modal .delete-modal-note {
+  padding: 11px 13px;
+  border-radius: 8px;
+  background: #f7f8f5;
+  color: #788579;
+  font-size: 12px;
+}
+
+.btn-modal-danger {
+  border: 1px solid #bd4536;
+  background: #bd4536;
+  color: white;
+}
+
+.btn-modal-danger:hover {
+  background: #a9382b;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .parcelles-map-toolbar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .btn-nouvelle-parcelle {
+    width: 100%;
+  }
+
+  .instruction-dessin {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .instruction-dessin button {
+    align-self: flex-end;
+  }
+
+  .voliko-modal-overlay {
+    padding: 12px;
+  }
+
+  .voliko-modal-header,
+  .voliko-modal-body {
+    padding-right: 18px;
+    padding-left: 18px;
+  }
+
+  .voliko-modal-actions {
+    flex-direction: column-reverse;
+    padding-right: 18px;
+    padding-left: 18px;
+  }
+
+  .voliko-modal-actions button {
+    width: 100%;
+  }
+
+  .remplacement-geometrie {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
