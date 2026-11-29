@@ -1114,6 +1114,59 @@
   }
 }
 
+.parcelle-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.parcelle-actions button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 8px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: #f3f6f4;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.parcelle-actions button svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.parcelle-actions .parcelle-action-edit {
+  color: #287849;
+}
+
+.parcelle-actions .parcelle-action-edit:hover:not(:disabled) {
+  background: #e2f2e8;
+  border-color: #b9ddc5;
+}
+
+.parcelle-actions .parcelle-action-delete {
+  color: #d64545;
+}
+
+.parcelle-actions .parcelle-action-delete:hover:not(:disabled) {
+  background: #fdeaea;
+  border-color: #f3c2c2;
+}
+
+.parcelle-actions button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
 @media (max-width: 600px) {
   .parcelles-map-toolbar {
     gap: 12px;
@@ -1127,4 +1180,1166 @@
     min-width: 130px;
     padding: 8px 10px;
   }
+}
+
+
+
+
+/* =========================================================
+   VOLIKO — Présentation premium de la liste des parcelles
+   Styles complémentaires : conserver le CSS existant.
+   ========================================================= */
+
+.parcelles-heading-count {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 3px;
+  padding: 12px 17px;
+  border: 1px solid #dce9dd;
+  border-radius: 14px;
+  background: linear-gradient(145deg, #f5faf5, #edf5ee);
+  color: #6d806f;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .2px;
+  white-space: nowrap;
+}
+
+.parcelles-heading-count-number {
+  color: #205d38;
+  font-size: 23px;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -.7px;
+}
+
+.parcelles-overview {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.parcelle-stat-card {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  min-width: 0;
+  padding: 20px 22px;
+  border: 1px solid #e4ece3;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #ffffff 0%, #f8fbf7 100%);
+  box-shadow: 0 5px 18px rgba(31, 70, 43, .045);
+}
+
+.parcelle-stat-icon {
+  display: grid;
+  flex: 0 0 46px;
+  width: 46px;
+  height: 46px;
+  place-items: center;
+  border-radius: 13px;
+  background: #eaf4eb;
+  color: #287849;
+}
+
+.parcelle-stat-icon svg {
+  width: 23px;
+  height: 23px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.parcelle-stat-card > div {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.parcelle-stat-label {
+  color: #78877a;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.parcelle-stat-card strong {
+  overflow-wrap: anywhere;
+  color: #244c31;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -.45px;
+}
+
+.parcelle-stat-card small {
+  color: #879387;
+  font-size: 11px;
+}
+
+.parcelles-list {
+  gap: 18px;
+  padding: 24px;
+  border-color: #e5ece4;
+  border-radius: 17px;
+  box-shadow: 0 8px 28px rgba(34, 59, 39, .045);
+}
+
+.parcelles-list-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.parcelles-section-eyebrow {
+  display: block;
+  margin-bottom: 6px;
+  color: #7b927e;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.15px;
+}
+
+.parcelles-list-header h3 {
+  margin: 0;
+  color: #263b2b;
+  font-size: 19px;
+  font-weight: 750;
+  letter-spacing: -.35px;
+}
+
+.parcelles-list-header p {
+  margin: 6px 0 0;
+  color: #879287;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.parcelles-list-total {
+  flex: 0 0 auto;
+  padding: 7px 11px;
+  border: 1px solid #e1ebe1;
+  border-radius: 999px;
+  background: #f5f9f4;
+  color: #527257;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.parcelles-list-tools {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.parcelles-list-search {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: min(100%, 390px);
+  min-height: 42px;
+  padding: 0 12px;
+  border: 1px solid #e1e9e0;
+  border-radius: 10px;
+  background: #fbfcfa;
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+.parcelles-list-search:focus-within {
+  border-color: #70a47b;
+  box-shadow: 0 0 0 3px rgba(54, 128, 75, .09);
+}
+
+.parcelles-list-search svg {
+  flex: 0 0 17px;
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: #809182;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+
+.parcelles-list-search input {
+  width: 100%;
+  min-width: 0;
+  padding: 9px 0;
+  border: 0 !important;
+  outline: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: #344638;
+  font: inherit;
+  font-size: 12px;
+}
+
+.parcelles-list-search input:focus {
+  outline: 0 !important;
+  box-shadow: none !important;
+}
+
+.parcelles-list-search input::placeholder {
+  color: #a0aaa0;
+}
+
+.parcelles-sort {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #7b887c;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.parcelles-sort select {
+  max-width: 190px;
+  min-height: 40px;
+  padding: 0 30px 0 11px;
+  border: 1px solid #e1e9e0;
+  border-radius: 9px;
+  outline: none;
+  background: #fff;
+  color: #405644;
+  font: inherit;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.parcelles-sort select:focus-visible {
+  border-color: #70a47b;
+  box-shadow: 0 0 0 3px rgba(54, 128, 75, .09);
+}
+
+.parcelles-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.parcelles-list .parcelle-item {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  gap: 12px;
+  min-width: 0;
+  padding: 15px;
+  border: 1px solid #e7ede6;
+  border-radius: 13px;
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(32, 61, 39, .025);
+  transition: border-color .2s ease, background .2s ease, box-shadow .2s ease, transform .2s ease;
+}
+
+.parcelles-list .parcelle-item:hover {
+  transform: translateY(-1px);
+  border-color: #c9ddcb;
+  background: #fbfdfb;
+  box-shadow: 0 7px 18px rgba(32, 61, 39, .065);
+}
+
+.parcelles-list .parcelle-item.selected {
+  border-color: #4c9a60;
+  background: linear-gradient(135deg, #f2faf3 0%, #fbfefb 100%);
+  box-shadow: inset 3px 0 0 #34834b, 0 5px 16px rgba(37, 112, 59, .07);
+}
+
+.parcelle-selection {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: center;
+  gap: 10px;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+}
+
+.parcelle-card-topline {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+}
+
+.parcelle-card-marker {
+  display: grid;
+  flex: 0 0 32px;
+  width: 32px;
+  height: 32px;
+  place-items: center;
+  border-radius: 9px;
+  background: #edf5ed;
+  color: #478052;
+}
+
+.parcelle-card-marker svg {
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.parcelle-card-name {
+  overflow: hidden;
+  color: #344638;
+  font-size: 13px;
+  font-weight: 750;
+  line-height: 1.4;
+  text-overflow: ellipsis;
+  overflow-wrap: anywhere;
+}
+
+.parcelle-item.selected .parcelle-card-name {
+  color: #246b3b;
+}
+
+.parcelle-selected-tag {
+  flex: 0 0 auto;
+  margin-left: auto;
+  padding: 4px 7px;
+  border-radius: 999px;
+  background: #e1f2e4;
+  color: #287849;
+  font-size: 9px;
+  font-weight: 750;
+}
+
+.parcelle-card-metrics {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 9px;
+  padding-left: 41px;
+}
+
+.parcelle-card-primary {
+  color: #244c31;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -.5px;
+  line-height: 1.2;
+}
+
+.parcelle-card-primary small {
+  color: #728273;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.parcelle-card-secondary {
+  color: #7e8d7f;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.parcelle-card-hint {
+  padding-left: 41px;
+  color: #9aa49a;
+  font-size: 10px;
+}
+
+.parcelle-actions {
+  flex: 0 0 auto;
+  align-items: center;
+  align-self: center;
+  gap: 6px;
+}
+
+.parcelle-actions button {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+}
+
+.parcelles-empty {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: 8px;
+  padding: 34px 18px;
+  border: 1px dashed #d8e4d7;
+  border-radius: 13px;
+  background: #fafcf9;
+  text-align: center;
+}
+
+.parcelles-empty > span {
+  color: #6e9b75;
+  font-size: 30px;
+}
+
+.parcelles-empty strong {
+  color: #405644;
+  font-size: 14px;
+}
+
+.parcelles-empty p {
+  margin: 0;
+  color: #879287;
+  font-size: 12px;
+}
+
+@media (max-width: 900px) {
+  .parcelles-cards {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 650px) {
+  .parcelles-overview {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .parcelle-stat-card {
+    padding: 15px 17px;
+  }
+
+  .parcelles-list {
+    padding: 17px;
+  }
+
+  .parcelles-list-header {
+    align-items: flex-start;
+  }
+
+  .parcelles-list-tools {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .parcelles-list-search {
+    width: auto;
+  }
+
+  .parcelles-sort {
+    justify-content: space-between;
+  }
+
+  .parcelles-sort select {
+    flex: 1;
+    max-width: none;
+  }
+
+  .parcelles-list .parcelle-item {
+    padding: 13px;
+  }
+}
+
+@media (max-width: 420px) {
+  .parcelles-heading-count {
+    align-items: flex-start;
+  }
+
+  .parcelle-card-topline {
+    flex-wrap: wrap;
+  }
+
+  .parcelle-selected-tag {
+    margin-left: 41px;
+  }
+
+  .parcelle-card-primary {
+    font-size: 18px;
+  }
+
+  .parcelle-actions {
+    gap: 4px;
+  }
+
+  .parcelle-actions button {
+    width: 32px;
+    height: 32px;
+  }
+}
+
+
+
+/* =========================================================
+   VOLIKO — Présentation premium de la liste des parcelles
+   Styles complémentaires : conserver le CSS existant.
+   ========================================================= */
+
+.parcelles-heading-count {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 3px;
+  padding: 12px 17px;
+  border: 1px solid #dce9dd;
+  border-radius: 14px;
+  background: linear-gradient(145deg, #f5faf5, #edf5ee);
+  color: #6d806f;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .2px;
+  white-space: nowrap;
+}
+
+.parcelles-heading-count-number {
+  color: #205d38;
+  font-size: 23px;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -.7px;
+}
+
+.parcelles-overview {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.parcelle-stat-card {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  min-width: 0;
+  padding: 20px 22px;
+  border: 1px solid #e4ece3;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #ffffff 0%, #f8fbf7 100%);
+  box-shadow: 0 5px 18px rgba(31, 70, 43, .045);
+}
+
+.parcelle-stat-icon {
+  display: grid;
+  flex: 0 0 46px;
+  width: 46px;
+  height: 46px;
+  place-items: center;
+  border-radius: 13px;
+  background: #eaf4eb;
+  color: #287849;
+}
+
+.parcelle-stat-icon svg {
+  width: 23px;
+  height: 23px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.parcelle-stat-card > div {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.parcelle-stat-label {
+  color: #78877a;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.parcelle-stat-card strong {
+  overflow-wrap: anywhere;
+  color: #244c31;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -.45px;
+}
+
+.parcelle-stat-card small {
+  color: #879387;
+  font-size: 11px;
+}
+
+.parcelles-list {
+  gap: 18px;
+  padding: 24px;
+  border-color: #e5ece4;
+  border-radius: 17px;
+  box-shadow: 0 8px 28px rgba(34, 59, 39, .045);
+}
+
+.parcelles-list-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.parcelles-section-eyebrow {
+  display: block;
+  margin-bottom: 6px;
+  color: #7b927e;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.15px;
+}
+
+.parcelles-list-header h3 {
+  margin: 0;
+  color: #263b2b;
+  font-size: 19px;
+  font-weight: 750;
+  letter-spacing: -.35px;
+}
+
+.parcelles-list-header p {
+  margin: 6px 0 0;
+  color: #879287;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.parcelles-list-total {
+  flex: 0 0 auto;
+  padding: 7px 11px;
+  border: 1px solid #e1ebe1;
+  border-radius: 999px;
+  background: #f5f9f4;
+  color: #527257;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.parcelles-list-tools {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.parcelles-list-search {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: min(100%, 390px);
+  min-height: 42px;
+  padding: 0 12px;
+  border: 1px solid #e1e9e0;
+  border-radius: 10px;
+  background: #fbfcfa;
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+.parcelles-list-search:focus-within {
+  border-color: #70a47b;
+  box-shadow: 0 0 0 3px rgba(54, 128, 75, .09);
+}
+
+.parcelles-list-search svg {
+  flex: 0 0 17px;
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: #809182;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+
+.parcelles-list-search input {
+  width: 100%;
+  min-width: 0;
+  padding: 9px 0;
+  border: 0 !important;
+  outline: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: #344638;
+  font: inherit;
+  font-size: 12px;
+}
+
+.parcelles-list-search input:focus {
+  outline: 0 !important;
+  box-shadow: none !important;
+}
+
+.parcelles-list-search input::placeholder {
+  color: #a0aaa0;
+}
+
+.parcelles-sort {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #7b887c;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.parcelles-sort select {
+  max-width: 190px;
+  min-height: 40px;
+  padding: 0 30px 0 11px;
+  border: 1px solid #e1e9e0;
+  border-radius: 9px;
+  outline: none;
+  background: #fff;
+  color: #405644;
+  font: inherit;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.parcelles-sort select:focus-visible {
+  border-color: #70a47b;
+  box-shadow: 0 0 0 3px rgba(54, 128, 75, .09);
+}
+
+.parcelles-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.parcelles-list .parcelle-item {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  gap: 12px;
+  min-width: 0;
+  padding: 15px;
+  border: 1px solid #e7ede6;
+  border-radius: 13px;
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(32, 61, 39, .025);
+  transition: border-color .2s ease, background .2s ease, box-shadow .2s ease, transform .2s ease;
+}
+
+.parcelles-list .parcelle-item:hover {
+  transform: translateY(-1px);
+  border-color: #c9ddcb;
+  background: #fbfdfb;
+  box-shadow: 0 7px 18px rgba(32, 61, 39, .065);
+}
+
+.parcelles-list .parcelle-item.selected {
+  border-color: #4c9a60;
+  background: linear-gradient(135deg, #f2faf3 0%, #fbfefb 100%);
+  box-shadow: inset 3px 0 0 #34834b, 0 5px 16px rgba(37, 112, 59, .07);
+}
+
+.parcelle-selection {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: center;
+  gap: 10px;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+}
+
+.parcelle-card-topline {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+}
+
+.parcelle-card-marker {
+  display: grid;
+  flex: 0 0 32px;
+  width: 32px;
+  height: 32px;
+  place-items: center;
+  border-radius: 9px;
+  background: #edf5ed;
+  color: #478052;
+}
+
+.parcelle-card-marker svg {
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.parcelle-card-name {
+  overflow: hidden;
+  color: #344638;
+  font-size: 13px;
+  font-weight: 750;
+  line-height: 1.4;
+  text-overflow: ellipsis;
+  overflow-wrap: anywhere;
+}
+
+.parcelle-item.selected .parcelle-card-name {
+  color: #246b3b;
+}
+
+.parcelle-selected-tag {
+  flex: 0 0 auto;
+  margin-left: auto;
+  padding: 4px 7px;
+  border-radius: 999px;
+  background: #e1f2e4;
+  color: #287849;
+  font-size: 9px;
+  font-weight: 750;
+}
+
+.parcelle-card-metrics {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 9px;
+  padding-left: 41px;
+}
+
+.parcelle-card-primary {
+  color: #244c31;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -.5px;
+  line-height: 1.2;
+}
+
+.parcelle-card-primary small {
+  color: #728273;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.parcelle-card-secondary {
+  color: #7e8d7f;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.parcelle-card-hint {
+  padding-left: 41px;
+  color: #9aa49a;
+  font-size: 10px;
+}
+
+.parcelle-actions {
+  flex: 0 0 auto;
+  align-items: center;
+  align-self: center;
+  gap: 6px;
+}
+
+.parcelle-actions button {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+}
+
+.parcelles-empty {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: 8px;
+  padding: 34px 18px;
+  border: 1px dashed #d8e4d7;
+  border-radius: 13px;
+  background: #fafcf9;
+  text-align: center;
+}
+
+.parcelles-empty > span {
+  color: #6e9b75;
+  font-size: 30px;
+}
+
+.parcelles-empty strong {
+  color: #405644;
+  font-size: 14px;
+}
+
+.parcelles-empty p {
+  margin: 0;
+  color: #879287;
+  font-size: 12px;
+}
+
+@media (max-width: 900px) {
+  .parcelles-cards {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 650px) {
+  .parcelles-overview {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .parcelle-stat-card {
+    padding: 15px 17px;
+  }
+
+  .parcelles-list {
+    padding: 17px;
+  }
+
+  .parcelles-list-header {
+    align-items: flex-start;
+  }
+
+  .parcelles-list-tools {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .parcelles-list-search {
+    width: auto;
+  }
+
+  .parcelles-sort {
+    justify-content: space-between;
+  }
+
+  .parcelles-sort select {
+    flex: 1;
+    max-width: none;
+  }
+
+  .parcelles-list .parcelle-item {
+    padding: 13px;
+  }
+}
+
+@media (max-width: 420px) {
+  .parcelles-heading-count {
+    align-items: flex-start;
+  }
+
+  .parcelle-card-topline {
+    flex-wrap: wrap;
+  }
+
+  .parcelle-selected-tag {
+    margin-left: 41px;
+  }
+
+  .parcelle-card-primary {
+    font-size: 18px;
+  }
+
+  .parcelle-actions {
+    gap: 4px;
+  }
+
+  .parcelle-actions button {
+    width: 32px;
+    height: 32px;
+  }
+}
+
+
+/* Affichage explicite des deux unités d'une même superficie */
+.parcelle-card-metrics {
+  align-items: flex-start;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.parcelle-card-primary {
+  color: #205d38;
+  font-size: 25px;
+  font-weight: 850;
+  letter-spacing: -.7px;
+  line-height: 1.1;
+}
+
+.parcelle-card-primary small {
+  color: #52765a;
+  font-size: 13px;
+  font-weight: 750;
+  letter-spacing: 0;
+}
+
+.parcelle-card-equivalence {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+  color: #849185;
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.parcelle-equivalence-symbol {
+  display: inline-grid;
+  width: 15px;
+  height: 15px;
+  margin-right: 2px;
+  place-items: center;
+  border-radius: 50%;
+  background: #edf4ed;
+  color: #64816a;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.parcelle-card-equivalence strong {
+  color: #536c57;
+  font-size: 11px;
+  font-weight: 750;
+}
+
+.parcelle-card-metrics {
+  padding-left: 41px;
+}
+
+
+/* Affichage lié des deux unités de superficie : ha principal = m² secondaire */
+.parcelles-list .parcelle-card-metrics {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-left: 41px;
+}
+
+.parcelles-list .parcelle-card-primary {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  color: #245f37;
+  font-size: 25px;
+  font-weight: 850;
+  line-height: 1.15;
+  letter-spacing: -.7px;
+  font-variant-numeric: tabular-nums;
+}
+
+.parcelles-list .parcelle-card-primary small {
+  color: #4c7957;
+  font-size: 12px;
+  font-weight: 750;
+  letter-spacing: 0;
+}
+
+.parcelles-list .parcelle-card-equivalence {
+  color: #a0ada1;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.parcelles-list .parcelle-card-secondary {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  color: #718174;
+  font-size: 13px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+
+.parcelles-list .parcelle-card-secondary small {
+  color: #89968a;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+@media (max-width: 420px) {
+  .parcelles-list .parcelle-card-primary {
+    font-size: 22px;
+  }
+
+  .parcelles-list .parcelle-card-secondary {
+    font-size: 12px;
+  }
+}
+
+/* Correction de l'alignement vertical des cartes */
+.parcelles-cards {
+  align-items: start;
+  align-content: start;
+  grid-auto-rows: max-content;
+}
+
+.parcelles-list .parcelle-item {
+  height: auto;
+  min-height: 0;
+  align-items: flex-start;
+}
+
+.parcelles-list .parcelle-selection {
+  height: auto;
+  min-height: 0;
+  justify-content: flex-start;
+  align-self: flex-start;
+  padding-top: 0;
+}
+
+/* Les informations restent regroupées en haut */
+.parcelle-card-topline,
+.parcelle-card-metrics,
+.parcelle-card-hint {
+  flex-shrink: 0;
+}
+/* ==========================================
+   VOLIKO — Correction responsive des cartes
+   ========================================== */
+
+/* La liste devient le repère de largeur */
+.parcelles-list {
+  container-type: inline-size;
+}
+
+/* Une colonne par défaut */
+.parcelles-list .parcelles-cards {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-auto-rows: auto;
+  align-items: start;
+  align-content: start;
+  gap: 12px;
+}
+
+/* Deux colonnes uniquement si la liste est assez large */
+@container (min-width: 760px) {
+  .parcelles-list .parcelles-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* La carte ne doit pas s'étirer verticalement */
+.parcelles-list .parcelle-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  align-content: start;
+  height: auto;
+  min-height: 0;
+}
+
+/* Informations toujours regroupées en haut */
+.parcelles-list .parcelle-item > .parcelle-selection {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-self: start;
+  align-items: flex-start;
+  gap: 10px;
+  height: auto;
+  min-height: 0;
+  min-width: 0;
+}
+
+/* Actions alignées en haut à droite */
+.parcelles-list .parcelle-item > .parcelle-actions {
+  align-self: start;
+  justify-self: end;
 }

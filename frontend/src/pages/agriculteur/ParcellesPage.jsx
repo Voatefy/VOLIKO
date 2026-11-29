@@ -100,6 +100,8 @@ function ParcellesPage() {
   const [rechercheLoading, setRechercheLoading] = useState(false);
   const [erreurRecherche, setErreurRecherche] = useState("");
   const [locationRecherche, setLocationRecherche] = useState(null);
+  const [rechercheParcelle, setRechercheParcelle] = useState("");
+  const [triParcelles, setTriParcelles] = useState("nom");
 
   const handleMapReady = useCallback((map) => {
     mapRef.current = map;
@@ -453,6 +455,33 @@ function ParcellesPage() {
       String(feature.id) === String(parcelleSelectionnee)
   );
 
+  const superficieTotale = parcelles.features.reduce((total, feature) => {
+    const superficie = Number(feature.properties.superficie || 0);
+    return total + (Number.isFinite(superficie) ? superficie : 0);
+  }, 0);
+
+  const parcellesAffichees = [...parcelles.features]
+    .filter((feature) =>
+      (feature.properties.nom_parcelle || "")
+        .toLocaleLowerCase("fr")
+        .includes(rechercheParcelle.trim().toLocaleLowerCase("fr"))
+    )
+    .sort((a, b) => {
+      if (triParcelles === "superficie") {
+        return Number(b.properties.superficie || 0) -
+          Number(a.properties.superficie || 0);
+      }
+      if (triParcelles === "superficie-asc") {
+        return Number(a.properties.superficie || 0) -
+          Number(b.properties.superficie || 0);
+      }
+      return (a.properties.nom_parcelle || "").localeCompare(
+        b.properties.nom_parcelle || "",
+        "fr",
+        { sensitivity: "base" }
+      );
+    });
+
   return (
     <DashboardLayout>
       <section className="parcelles-page">
@@ -460,11 +489,51 @@ function ParcellesPage() {
           <div>
             <span>GESTION AGRICOLE</span>
             <h2>Mes parcelles</h2>
-            <p>Consultez et gérez vos parcelles agricoles.</p>
+            <p>Retrouvez et gérez l’ensemble de vos terrains agricoles.</p>
           </div>
-
-          <strong>{parcelles.features.length} parcelle(s)</strong>
         </div>
+
+        {!loading && !error && (
+          <div className="parcelles-overview">
+            <article className="parcelle-stat-card">
+              <span className="parcelle-stat-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path d="m3 7 9-4 9 4-9 4-9-4Z" />
+                  <path d="m3 12 9 4 9-4M3 17l9 4 9-4" />
+                </svg>
+              </span>
+              <div>
+                <span className="parcelle-stat-label">Parcelles suivies</span>
+                <strong>{parcelles.features.length.toLocaleString("fr-FR")}</strong>
+                <small>parcelle(s) enregistrée(s)</small>
+              </div>
+            </article>
+
+            <article className="parcelle-stat-card parcelle-stat-card-area">
+              <span className="parcelle-stat-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path d="M4 4h16v16H4z" />
+                  <path d="M9 4v4M15 4v4M4 9h4M4 15h4M16 20v-4M20 16h-4" />
+                </svg>
+              </span>
+              <div>
+                <span className="parcelle-stat-label">Surface totale</span>
+                <strong>
+                  {superficieTotale.toLocaleString("fr-FR", {
+                    maximumFractionDigits: 2,
+                  })}{" "}
+                  m²
+                </strong>
+                <small>
+                  {(superficieTotale / 10000).toLocaleString("fr-FR", {
+                    maximumFractionDigits: 4,
+                  })}{" "}
+                  hectare(s)
+                </small>
+              </div>
+            </article>
+          </div>
+        )}
 
         {loading && <p>Chargement des parcelles...</p>}
 
@@ -603,12 +672,62 @@ function ParcellesPage() {
             </div>
 
             <div className="parcelles-list">
-              <h3>Liste de mes parcelles</h3>
+              <div className="parcelles-list-header">
+                <div>
+                  <span className="parcelles-section-eyebrow">VOTRE EXPLOITATION</span>
+                  <h3>Liste de mes parcelles</h3>
+                  <p>Consultez la superficie et sélectionnez un terrain sur la carte.</p>
+                </div>
+                <span className="parcelles-list-total">
+                  {parcellesAffichees.length} / {parcelles.features.length}
+                </span>
+              </div>
+
+              {parcelles.features.length > 0 && (
+                <div className="parcelles-list-tools">
+                  <label className="parcelles-list-search">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <circle cx="11" cy="11" r="7" />
+                      <path d="m16 16 4 4" />
+                    </svg>
+                    <input
+                      type="search"
+                      value={rechercheParcelle}
+                      onChange={(e) => setRechercheParcelle(e.target.value)}
+                      placeholder="Rechercher une parcelle..."
+                      aria-label="Rechercher dans mes parcelles"
+                    />
+                  </label>
+
+                  <label className="parcelles-sort">
+                    <span>Trier par</span>
+                    <select
+                      value={triParcelles}
+                      onChange={(e) => setTriParcelles(e.target.value)}
+                      aria-label="Trier les parcelles"
+                    >
+                      <option value="nom">Nom (A à Z)</option>
+                      <option value="superficie">Superficie (plus grande)</option>
+                      <option value="superficie-asc">Superficie (plus petite)</option>
+                    </select>
+                  </label>
+                </div>
+              )}
 
               {parcelles.features.length === 0 ? (
-                <p>Aucune parcelle enregistrée pour le moment.</p>
+                <div className="parcelles-empty">
+                  <span aria-hidden="true">⌖</span>
+                  <strong>Aucune parcelle enregistrée</strong>
+                  <p>Commencez par délimiter votre premier terrain sur la carte.</p>
+                </div>
+              ) : parcellesAffichees.length === 0 ? (
+                <div className="parcelles-empty parcelles-empty-search">
+                  <strong>Aucun résultat</strong>
+                  <p>Essayez avec un autre nom de parcelle.</p>
+                </div>
               ) : (
-                parcelles.features.map((feature) => {
+                <div className="parcelles-cards">
+                {parcellesAffichees.map((feature) => {
                   const superficie = Number(
                     feature.properties.superficie || 0
                   );
@@ -630,46 +749,85 @@ function ParcellesPage() {
                         type="button"
                         className="parcelle-selection"
                         onClick={() => selectionnerParcelle(feature)}
+                        aria-pressed={selectionnee}
                       >
-                        <h4>{feature.properties.nom_parcelle}</h4>
+                        <span className="parcelle-card-topline">
+                          <span className="parcelle-card-marker" aria-hidden="true">
+                            <svg viewBox="0 0 24 24">
+                              <path d="m3 7 9-4 9 4-9 4-9-4Z" />
+                              <path d="m3 12 9 4 9-4M3 17l9 4 9-4" />
+                            </svg>
+                          </span>
+                          <span className="parcelle-card-name">
+                            {feature.properties.nom_parcelle || "Parcelle sans nom"}
+                          </span>
+                          {selectionnee && (
+                            <span className="parcelle-selected-tag">Sélectionnée</span>
+                          )}
+                        </span>
 
-                        <p>
-                          Superficie :{" "}
-                          {superficie.toLocaleString("fr-FR", {
-                            maximumFractionDigits: 2,
-                          })}{" "}
-                          m²
-                        </p>
-
-                        <p>
-                          {(superficie / 10000).toLocaleString("fr-FR", {
+                        <span
+                          className="parcelle-card-metrics"
+                          aria-label={`${(superficie / 10000).toLocaleString("fr-FR", {
                             maximumFractionDigits: 4,
-                          })}{" "}
-                          ha
-                        </p>
+                          })} hectare, soit ${superficie.toLocaleString("fr-FR", {
+                            maximumFractionDigits: 2,
+                          })} mètres carrés`}
+                        >
+                          <span className="parcelle-card-primary">
+                            {(superficie / 10000).toLocaleString("fr-FR", {
+                              maximumFractionDigits: 4,
+                            })}
+                            <small>ha</small>
+                          </span>
+                          <span className="parcelle-card-equivalence" aria-hidden="true">=</span>
+                          <span className="parcelle-card-secondary">
+                            {superficie.toLocaleString("fr-FR", {
+                              maximumFractionDigits: 2,
+                            })}
+                            <small>m²</small>
+                          </span>
+                        </span>
+                        <span className="parcelle-card-hint">
+                          {selectionnee ? "Visible sur la carte" : "Cliquer pour afficher sur la carte"}
+                        </span>
                       </button>
 
                       <div className="parcelle-actions">
                         <button
                           type="button"
+                          className="parcelle-action-edit"
                           onClick={() => ouvrirModification(feature)}
                           disabled={suppression || enregistrement}
+                          title="Modifier la parcelle"
+                          aria-label="Modifier la parcelle"
                         >
-                          Modifier
+                          <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M12 20h9" />
+                            <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L8 18l-4 1 1-4Z" />
+                          </svg>
                         </button>
 
                         <button
                           type="button"
-                          className="parcelle-delete"
+                          className="parcelle-action-delete"
                           onClick={() => demanderSuppression(feature)}
                           disabled={suppression || enregistrement}
+                          title="Supprimer la parcelle"
+                          aria-label="Supprimer la parcelle"
                         >
-                          Supprimer
+                          <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M3 6h18" />
+                            <path d="M8 6V4h8v2" />
+                            <path d="m19 6-1 14H6L5 6" />
+                            <path d="M10 11v5M14 11v5" />
+                          </svg>
                         </button>
                       </div>
                     </article>
                   );
-                })
+                })}
+                </div>
               )}
             </div>
           </>
