@@ -13,12 +13,11 @@ import {
   CircleMarker,
 } from "react-leaflet";
 
-
 import "leaflet/dist/leaflet.css";
 import "@geoman-io/leaflet-geoman-free/dist/leaflet-geoman.css";
 import "@geoman-io/leaflet-geoman-free";
-const mapboxToken = import.meta.env.VITE_MAPBOX_TOKEN;
 
+const mapboxToken = import.meta.env.VITE_MAPBOX_TOKEN;
 
 function MapNavigation({ location, parcelles }) {
   const map = useMap();
@@ -54,9 +53,10 @@ function MapNavigation({ location, parcelles }) {
   return null;
 }
 
-
-
-function ParcelleSelectionNavigation({ parcelles, selectedParcelleId }) {
+function ParcelleSelectionNavigation({
+  parcelles,
+  selectedParcelleId,
+}) {
   const map = useMap();
 
   useEffect(() => {
@@ -83,12 +83,12 @@ function ParcelleSelectionNavigation({ parcelles, selectedParcelleId }) {
   return null;
 }
 
-
-
 function MapDrawControl({ onGeometryCreated }) {
   const map = useMap();
 
   useEffect(() => {
+    if (!map.pm) return;
+
     map.pm.addControls({
       position: "topright",
       drawMarker: false,
@@ -115,8 +115,7 @@ function MapDrawControl({ onGeometryCreated }) {
             }
           : geometry;
 
-
-          onGeometryCreated?.(multiPolygon, event.layer);
+      onGeometryCreated?.(multiPolygon, event.layer);
     };
 
     map.on("pm:create", handleCreate);
@@ -183,30 +182,33 @@ function ParcelleMap({
   selectedParcelleId,
 }) {
   const geojson = useMemo(
-    () => parcelles || { type: "FeatureCollection", features: [] },
+    () =>
+      parcelles || {
+        type: "FeatureCollection",
+        features: [],
+      },
     [parcelles]
   );
 
   return (
-      <div className="parcelle-map">
+    <div className="parcelle-map">
       <MapContainer
         center={[-18.8792, 47.5079]}
         zoom={6}
         scrollWheelZoom
         style={{ height: "500px", width: "100%" }}
       >
-
         <MapNavigation
           location={locationRecherche}
-          parcelles={parcelles}
+          parcelles={geojson}
         />
 
-      <ParcelleSelectionNavigation
-        parcelles={parcelles}
-        selectedParcelleId={selectedParcelleId}
-      />
-      <RechercheMarker location={locationRecherche} />
+        <ParcelleSelectionNavigation
+          parcelles={geojson}
+          selectedParcelleId={selectedParcelleId}
+        />
 
+        <RechercheMarker location={locationRecherche} />
 
         <LayersControl position="topleft">
           <LayersControl.BaseLayer name="Esri Satellite + rues">
@@ -231,7 +233,10 @@ function ParcelleMap({
             </LayerGroup>
           </LayersControl.BaseLayer>
 
-          <LayersControl.BaseLayer checked name="Mapbox Satellite + rues">
+          <LayersControl.BaseLayer
+            checked={Boolean(mapboxToken)}
+            name="Mapbox Satellite + rues"
+          >
             <TileLayer
               attribution='© <a href="https://www.mapbox.com/about/maps/">Mapbox</a>'
               url={`https://api.mapbox.com/styles/v1/mapbox/satellite-streets-v12/tiles/256/{z}/{x}/{y}?access_token=${mapboxToken}`}
@@ -239,7 +244,10 @@ function ParcelleMap({
             />
           </LayersControl.BaseLayer>
 
-          <LayersControl.BaseLayer name="Carte classique">
+          <LayersControl.BaseLayer
+            checked={!mapboxToken}
+            name="Carte classique"
+          >
             <TileLayer
               attribution='© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
               url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
@@ -247,10 +255,11 @@ function ParcelleMap({
           </LayersControl.BaseLayer>
         </LayersControl>
 
-
         <GeoJSON
-          // key="all-parcelles"
-          key={geojson.features.map((feature) => feature.id).join("-") || "all-parcelles"}
+          key={
+            geojson.features.map((feature) => feature.id).join("-") ||
+            "all-parcelles"
+          }
           data={geojson}
           style={(feature) =>
             getParcelleStyle(feature, selectedParcelleId)

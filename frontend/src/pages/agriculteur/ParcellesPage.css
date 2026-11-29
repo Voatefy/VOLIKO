@@ -427,3 +427,101 @@
 .parcelle-item.selected h4 {
   color: #15803d;
 }
+
+
+
+/* Messages de succès */
+.success-message {
+  margin: 0;
+  padding: 11px 14px;
+  border: 1px solid #b9dfc0;
+  border-radius: 8px;
+  background: #effaf0;
+  color: #26733b;
+  font-size: 14px;
+}
+
+/* Aide à la modification */
+.edition-aide {
+  margin: 0;
+  color: #718071;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* Sélection d'une parcelle */
+.parcelle-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.parcelle-selection {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+}
+
+.parcelle-selection h4 {
+  margin: 0 0 6px;
+  color: #344638;
+  font-size: 15px;
+}
+
+.parcelle-selection p {
+  margin: 4px 0 0;
+  color: #718071;
+  font-size: 13px;
+}
+
+.parcelle-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.parcelle-actions button {
+  padding: 9px 13px;
+  border: 1px solid #dce5da;
+  border-radius: 8px;
+  background: #edf4ed;
+  color: #456b4b;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.parcelle-actions button:hover {
+  background: #dcebdc;
+}
+
+.parcelle-actions button.parcelle-delete {
+  border-color: #f0caca;
+  background: #fff1f1;
+  color: #b83232;
+}
+
+.parcelle-actions button.parcelle-delete:hover {
+  background: #ffe2e2;
+}
+
+.parcelle-actions button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+@media (max-width: 600px) {
+  .parcelle-item {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .parcelle-actions {
+    justify-content: flex-end;
+  }
+}
