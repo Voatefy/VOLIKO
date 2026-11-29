@@ -133,6 +133,14 @@ function DashboardAgriculteur() {
     async function chargerParcelles() {
       try {
         const data = await getParcelles();
+        if (
+          !data ||
+          data.type !== "FeatureCollection" ||
+          !Array.isArray(data.features)
+        ) {
+          throw new Error("Format des données des parcelles invalide.");
+        }
+
         setParcelles(data);
       } catch (error) {
         setErreur(error.message);
@@ -148,6 +156,11 @@ function DashboardAgriculteur() {
     async function chargerActivites() {
       try {
         const data = await getActivitesPlanifiees();
+
+        if (!Array.isArray(data)) {
+          throw new Error("Format des activités planifiées invalide.");
+        }
+
         setActivites(data);
       } catch (error) {
         setErreurActivites(error.message);
@@ -161,6 +174,11 @@ function DashboardAgriculteur() {
     async function chargerActivitesRealisees() {
       try {
         const data = await getActivitesRealisees();
+
+        if (!Array.isArray(data)) {
+          throw new Error("Format des activités réalisées invalide.");
+        }
+
         setActivitesRealisees(data);
       } catch (error) {
         setErreurActivitesRealisees(error.message);
@@ -174,6 +192,11 @@ function DashboardAgriculteur() {
     async function chargerAlertes() {
       try {
         const data = await getAlertesAgricoles();
+
+        if (!Array.isArray(data)) {
+          throw new Error("Format des alertes agricoles invalide.");
+        }
+
         setAlertes(data);
       } catch (error) {
         setErreurAlertes(error.message);
