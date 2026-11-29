@@ -1,6 +1,7 @@
+
 import { Navigate, Outlet } from "react-router-dom";
 import { useAuth } from "./AuthContext";
-import { getRoleHomePath } from "./roleRoutes";
+import { APP_ROUTES, getRoleHomePath } from "./roleRoutes";
 
 function ProtectedRoute({ allowedRoles }) {
   const { user, loading } = useAuth();
@@ -14,7 +15,7 @@ function ProtectedRoute({ allowedRoles }) {
   }
 
   if (!user) {
-    return <Navigate to="/connexion" replace />;
+    return <Navigate to={APP_ROUTES.LOGIN} replace />;
   }
 
   if (!allowedRoles.includes(user.role)) {
