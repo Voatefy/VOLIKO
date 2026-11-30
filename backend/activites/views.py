@@ -1,8 +1,9 @@
 
+from django.db import transaction
 from django.db.models import Q
 
 from rest_framework import generics, permissions
-from rest_framework.exceptions import PermissionDenied
+from rest_framework.exceptions import PermissionDenied, ValidationError
 
 from collaborations.models import (
     AutorisationAcces,
@@ -11,7 +12,11 @@ from collaborations.models import (
 )
 from utilisateurs.models import Utilisateur
 
-from .models import ActivitePlanifiee, ActiviteAgricole
+from .models import (
+    ActivitePlanifiee,
+    ActiviteAgricole,
+    StatutActivitePlanifiee,
+)
 from .serializers import (
     ActivitePlanifieeSerializer,
     ActiviteAgricoleSerializer,
@@ -56,13 +61,13 @@ def parcelles_accessibles(utilisateur):
 
     return Q(pk__in=[])
 
+
 def verifier_parcelle_modifiable(instance):
     if instance.parcelle.date_suppression is not None:
         raise PermissionDenied(
             "Impossible de modifier ou supprimer "
             "une activité liée à une parcelle supprimée."
         )
-
 
 
 class ActivitePlanifieeListCreateAPIView(generics.ListCreateAPIView):
@@ -133,7 +138,53 @@ class ActiviteAgricoleListCreateAPIView(generics.ListCreateAPIView):
                 "Seul un agriculteur peut enregistrer une activité réalisée."
             )
 
-        serializer.save()
+        activite_planifiee = serializer.validated_data.get(
+            "activite_planifiee"
+        )
+
+        # Activité improvisée : aucun changement de planification.
+        if activite_planifiee is None:
+            serializer.save()
+            return
+
+        # Confirmation d'une activité planifiée :
+        # création de la réalisation et passage à TERMINEE atomiques.
+        with transaction.atomic():
+
+            planifiee = ActivitePlanifiee.objects.select_for_update().get(
+                pk=activite_planifiee.pk
+            )
+
+            if planifiee.parcelle.date_suppression is not None:
+                raise ValidationError({
+                    "activite_planifiee": "Cette parcelle est supprimée."
+                })
+
+            if planifiee.statut in [
+                StatutActivitePlanifiee.ANNULEE,
+                StatutActivitePlanifiee.TERMINEE,
+            ]:
+                raise ValidationError({
+                    "activite_planifiee": (
+                        "Cette activité planifiée ne peut plus être réalisée."
+                    )
+                })
+
+            if ActiviteAgricole.objects.filter(
+                activite_planifiee=planifiee
+            ).exists():
+                raise ValidationError({
+                    "activite_planifiee": (
+                        "Cette activité planifiée possède déjà "
+                        "une réalisation."
+                    )
+                })
+
+            serializer.save(activite_planifiee=planifiee)
+
+            planifiee.statut = StatutActivitePlanifiee.TERMINEE
+            planifiee.date_report = None
+            planifiee.save(update_fields=["statut", "date_report"])
 
 
 class ActiviteAgricoleDetailAPIView(generics.RetrieveUpdateDestroyAPIView):

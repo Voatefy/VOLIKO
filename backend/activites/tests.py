@@ -78,6 +78,21 @@ class ActivitesHistoriqueTests(APITestCase):
             statut_autorisation=StatutAutorisation.ACTIVE,
         )
 
+    def creer_parcelle_active(self):
+        polygon = Polygon((
+            (47.5, -18.9),
+            (47.501, -18.9),
+            (47.501, -18.901),
+            (47.5, -18.901),
+            (47.5, -18.9),
+        ))
+
+        return Parcelle.objects.create(
+            nom_parcelle="Parcelle test active",
+            geometrie=MultiPolygon(polygon, srid=4326),
+            proprietaire=self.agriculteur,
+        )
+
     def test_agriculteur_peut_consulter_historique(self):
         self.client.force_authenticate(user=self.agriculteur)
 
@@ -199,3 +214,83 @@ class ActivitesHistoriqueTests(APITestCase):
 
         self.assertEqual(response_planifiee.status_code, 404)
         self.assertEqual(response_realisee.status_code, 404)
+
+    def test_statut_terminee_interdit_par_modification_directe(self):
+        self.client.force_authenticate(user=self.agriculteur)
+
+        parcelle_active = self.creer_parcelle_active()
+
+        planifiee = ActivitePlanifiee.objects.create(
+            parcelle=parcelle_active,
+            type_activite="IRRIGATION",
+            date_prevue=timezone.now() + timedelta(days=3),
+        )
+
+        response = self.client.patch(
+            f"/api/activites/{planifiee.id}/",
+            {"statut": "TERMINEE"},
+            format="json",
+        )
+
+        self.assertEqual(response.status_code, 400)
+
+        planifiee.refresh_from_db()
+        self.assertEqual(planifiee.statut, "PLANIFIEE")
+
+    def test_confirmation_realisation_termine_planification(self):
+        self.client.force_authenticate(user=self.agriculteur)
+
+        parcelle_active = self.creer_parcelle_active()
+
+        planifiee = ActivitePlanifiee.objects.create(
+            parcelle=parcelle_active,
+            type_activite="IRRIGATION",
+            date_prevue=timezone.now() + timedelta(days=3),
+        )
+
+        response = self.client.post(
+            "/api/activites/realisees/",
+            {
+                "parcelle": parcelle_active.id,
+                "activite_planifiee": planifiee.id,
+                "type_activite": "IRRIGATION",
+                "date_activite": timezone.now().isoformat(),
+                "description": "Irrigation réalisée et confirmée",
+            },
+            format="json",
+        )
+
+        self.assertEqual(response.status_code, 201)
+
+        planifiee.refresh_from_db()
+        self.assertEqual(planifiee.statut, "TERMINEE")
+
+        self.assertTrue(
+            ActiviteAgricole.objects.filter(
+                activite_planifiee=planifiee
+            ).exists()
+        )
+
+    def test_activite_improvisee_reste_possible(self):
+        self.client.force_authenticate(user=self.agriculteur)
+
+        parcelle_active = self.creer_parcelle_active()
+
+        response = self.client.post(
+            "/api/activites/realisees/",
+            {
+                "parcelle": parcelle_active.id,
+                "type_activite": "IRRIGATION",
+                "date_activite": timezone.now().isoformat(),
+                "description": "Irrigation improvisée",
+            },
+            format="json",
+        )
+
+        self.assertEqual(response.status_code, 201)
+
+        activite = ActiviteAgricole.objects.get(
+            pk=response.data["id"]
+        )
+
+        self.assertIsNone(activite.activite_planifiee)

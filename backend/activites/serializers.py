@@ -1,3 +1,4 @@
+
 from utilisateurs.models import Utilisateur
 from rest_framework import serializers
 
@@ -26,6 +27,18 @@ class ActivitePlanifieeSerializer(serializers.ModelSerializer):
         instance = self.instance
         request = self.context.get("request")
 
+        # TERMINEE est réservé à la confirmation d'une réalisation.
+        if (
+            "statut" in attrs
+            and attrs["statut"] == StatutActivitePlanifiee.TERMINEE
+        ):
+            raise serializers.ValidationError({
+                "statut": (
+                    "Une activité ne peut être terminée que par "
+                    "l'enregistrement explicite de sa réalisation."
+                )
+            })
+
         if request and request.user.role != Utilisateur.Role.AGRICULTEUR:
             return attrs
 
@@ -52,17 +65,26 @@ class ActivitePlanifieeSerializer(serializers.ModelSerializer):
 
             if request and parcelle.proprietaire_id != request.user.id:
                 raise serializers.ValidationError({
-                    "parcelle": "Vous ne pouvez pas planifier une activité sur cette parcelle."
+                    "parcelle": (
+                        "Vous ne pouvez pas planifier une activité "
+                        "sur cette parcelle."
+                    )
                 })
 
         if statut == StatutActivitePlanifiee.REPORTEE and date_report is None:
             raise serializers.ValidationError({
-                "date_report": "Une nouvelle date est obligatoire pour reporter une activité."
+                "date_report": (
+                    "Une nouvelle date est obligatoire pour "
+                    "reporter une activité."
+                )
             })
 
         if statut != StatutActivitePlanifiee.REPORTEE and date_report is not None:
             raise serializers.ValidationError({
-                "date_report": "La date de report doit être renseignée uniquement pour une activité reportée."
+                "date_report": (
+                    "La date de report doit être renseignée uniquement "
+                    "pour une activité reportée."
+                )
             })
 
         return attrs
@@ -113,27 +135,63 @@ class ActiviteAgricoleSerializer(serializers.ModelSerializer):
 
             if request and parcelle.proprietaire_id != request.user.id:
                 raise serializers.ValidationError({
-                    "parcelle": "Vous ne pouvez pas enregistrer une activité sur cette parcelle."
+                    "parcelle": (
+                        "Vous ne pouvez pas enregistrer une activité "
+                        "sur cette parcelle."
+                    )
                 })
 
         if parcelle and activite_planifiee:
 
             if activite_planifiee.parcelle_id != parcelle.id:
                 raise serializers.ValidationError({
-                    "activite_planifiee": "L'activité planifiée doit appartenir à la même parcelle."
+                    "activite_planifiee": (
+                        "L'activité planifiée doit appartenir "
+                        "à la même parcelle."
+                    )
                 })
 
-            if activite_planifiee.statut in [
-                StatutActivitePlanifiee.ANNULEE,
-                StatutActivitePlanifiee.TERMINEE,
-            ]:
+            # Autoriser la modification de la réalisation déjà associée
+            # à cette planification, mais pas une nouvelle réalisation.
+            meme_realisation = (
+                instance is not None
+                and instance.activite_planifiee_id == activite_planifiee.id
+            )
+
+            if (
+                activite_planifiee.statut in [
+                    StatutActivitePlanifiee.ANNULEE,
+                    StatutActivitePlanifiee.TERMINEE,
+                ]
+                and not meme_realisation
+            ):
                 raise serializers.ValidationError({
-                    "activite_planifiee": "Cette activité planifiée ne peut plus être réalisée."
+                    "activite_planifiee": (
+                        "Cette activité planifiée ne peut plus être réalisée."
+                    )
                 })
 
             if activite_planifiee.type_activite != type_activite:
                 raise serializers.ValidationError({
-                    "type_activite": "Le type doit correspondre à celui de l'activité planifiée."
+                    "type_activite": (
+                        "Le type doit correspondre à celui "
+                        "de l'activité planifiée."
+                    )
+                })
+
+            realisations = ActiviteAgricole.objects.filter(
+                activite_planifiee=activite_planifiee
+            )
+
+            if instance:
+                realisations = realisations.exclude(pk=instance.pk)
+
+            if realisations.exists():
+                raise serializers.ValidationError({
+                    "activite_planifiee": (
+                        "Cette activité planifiée possède déjà "
+                        "une réalisation."
+                    )
                 })
 
         return attrs
